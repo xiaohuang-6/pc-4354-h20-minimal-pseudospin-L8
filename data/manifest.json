@@ -1,0 +1,121 @@
+{
+  "files": [
+    {
+      "bytes": 7479,
+      "path": "README.md",
+      "sha256": "90a8c0b9cbcbe12c943b376c8733f8633ac208a3d12ef7f9b5a7db1ca4e8cdb7"
+    },
+    {
+      "bytes": 9950,
+      "path": "audit_bin_vs_python.py",
+      "sha256": "10618e16572dd8208accba907075b0ab2f1f5545868c37abd37710faf5cd456e"
+    },
+    {
+      "bytes": 6808,
+      "path": "check_output.txt",
+      "sha256": "cb7ccedd9b02fec1c35dcccf5a30ce337e1938cc2990e1f4095b745534c2b220"
+    },
+    {
+      "bytes": 38890,
+      "path": "h20_build_raweom.cpp",
+      "sha256": "80e67134c2e52aa64148c07070b71102b006750e3405b35fd30290039da72f22"
+    },
+    {
+      "bytes": 1490,
+      "path": "h20_d4_group.py",
+      "sha256": "8cb147ef6ab4ac90d8ec535c7098a8ee39e059dc6c27296409724322e67a2352"
+    },
+    {
+      "bytes": 9440,
+      "path": "h20_eom_scs.py",
+      "sha256": "144225932f6d4df6e47481fe626eb71aede6537896321d4cf1a3861f7f161ddd"
+    },
+    {
+      "bytes": 14900,
+      "path": "h20_fast_algebra.py",
+      "sha256": "c839cd2e8015ef339175f5b627f537949fb3e459f3bfbabcb99163b9fce5aa90"
+    },
+    {
+      "bytes": 4007,
+      "path": "h20_make_av_bin.py",
+      "sha256": "22a821713ab8e4222cc3cd773517165d3fcc58d6894bb8caba610f1291129363"
+    },
+    {
+      "bytes": 8951,
+      "path": "h20_scs_to_cert.py",
+      "sha256": "27ea5cad7a52e734bdca4f64a28f5d1df50f7f4ac1e944b9a713be91f8b0ebb9"
+    },
+    {
+      "bytes": 12075,
+      "path": "h20_solve_n1_cpp.cpp",
+      "sha256": "670f704757e86ff29507ed0820baf403cb30f39157408629d3cb59d54da78781"
+    },
+    {
+      "bytes": 4569,
+      "path": "log.md",
+      "sha256": "bdddc9388856f6f05ce8fed97ee2acb61bd5f93cdc998dc4da8928d568e9942d"
+    },
+    {
+      "bytes": 18350,
+      "path": "proof.md",
+      "sha256": "680a4c4f5c19890f3801a9522b37cfb0a620f963083ccc78c35ecd92f7418302"
+    },
+    {
+      "bytes": 4708,
+      "path": "verify.sh",
+      "sha256": "10982f8a63c77d82ff87a7b31bd16177dfa5a653eae65d840251745cdc12186b"
+    },
+    {
+      "bytes": 14474,
+      "path": "verify_h20_bin.py",
+      "sha256": "5fe90811e3a95df7ee47877c873e72806f1a8f1c3d2c394cc8bd3598d04e7974"
+    },
+    {
+      "bytes": 4019,
+      "path": "verify_lmin.py",
+      "sha256": "6628d3d5d2a9f62f18c0c9b6e59ef3b26943666c6b30c063e7583ca118216676"
+    },
+    {
+      "bytes": 3183623,
+      "path": "certs/l15_lean_U6293_from.json.gz",
+      "sha256": "3e6b21831dd961956de4a47a075a8aa522f3f1752c0a6ce507173402771ddac7"
+    },
+    {
+      "bytes": 3481014,
+      "path": "certs/leanN0_U10_from.json.gz",
+      "sha256": "9ada9ab1d7bbf83bdf75eb266b23c32b308517ab9d2cde7bd9b996d9e86eba7f"
+    },
+    {
+      "bytes": 940,
+      "path": "orbits/lean_A.txt",
+      "sha256": "6d3f12400528961936bd035720c762a2c5168b6e14306870b28d8f46a280bc64"
+    },
+    {
+      "bytes": 1127,
+      "path": "orbits/lean_A_15.txt",
+      "sha256": "848becfd6aca8f9c248abfb7bf9bca667613e8771593a90c1a889a4bab7fb904"
+    },
+    {
+      "bytes": 12710,
+      "path": "orbits/lean_N0.txt",
+      "sha256": "fb3e43bafeed3fe26bb92fb72b65f36ada0c821977853534718a41ebcf2104b8"
+    },
+    {
+      "bytes": 15683,
+      "path": "orbits/lean_N0_15.txt",
+      "sha256": "a720f00db7a9d836cbe147338d7a685280ae9a16695dcb4ea5ab288fbf0bc408"
+    },
+    {
+      "bytes": 3245,
+      "path": "orbits/lean_N1_15.txt",
+      "sha256": "a0747df3cbafb0e15a5da61ee440837a8d2fdaf7096a42e747cd95a14d06c538"
+    },
+    {
+      "bytes": 2505,
+      "path": "trace/events.jsonl",
+      "sha256": "e921a3195677fb02aabe2218110e6f2208b7dd65a022f53e48db0f0ed287fff1"
+    }
+  ],
+  "problem": "PC-004354",
+  "subproblem": "H20"
+}

@@ -1,0 +1,74 @@
+=== [1] Compile deterministic C++17 D4/normal-ordering builder ===
+=== [2] Build algebra tables deterministically (mode=1 RAW, mode=2 D4) ===
+OMP_DETERMINISM lean_N1_15_raweom.bin: OK (1 thread == 2 threads)
+BIN_SHA256 lean_N0_15_raweom.bin: b37f0260c0981540915c496cd9fd4155249a709e09336a7c7aa61e9fd15c6c2e (75128358 bytes)
+BIN_SHA256 lean_N1_15_raweom.bin: d360b482577e597e9932f986e3ea2e86351f162723bf330293567f6c8b5b359a (10944950 bytes)
+BIN_SHA256 lean_N0_eom.bin: 5cb7cfc97b3d5cf29717c4f4debfe7a8cfce680b6df9dfd0e9e727885d29ccd7 (62158474 bytes)
+=== [3] Exact torus-embedding and non-aliasing checks (L_min = 8) ===
+LMIN_CHECK: True {'clA': 190, 'clN': 2722, 'n_sites_N': 49, 'n_sites_A_plus_nn': 37, 'bbox': [-3, 3, -3, 3], 'd_max': 6, 'L_min': 8, 'all_L_ge_Lmin_injective': True, 'all_L_ge_Lmin_no_k0123_alias': True}
+LMIN_CHECK: True {'clA': 190, 'clN': 474, 'n_sites_N': 21, 'n_sites_A_plus_nn': 37, 'bbox': [-3, 3, -3, 3], 'd_max': 6, 'L_min': 8, 'all_L_ge_Lmin_injective': True, 'all_L_ge_Lmin_no_k0123_alias': True}
+LMIN_CHECK: True {'clA': 186, 'clN': 2234, 'n_sites_N': 33, 'n_sites_A_plus_nn': 21, 'bbox': [-3, 3, -3, 3], 'd_max': 6, 'L_min': 8, 'all_L_ge_Lmin_injective': True, 'all_L_ge_Lmin_no_k0123_alias': True}
+=== [4] Independent pure-Python normal-ordering audit vs C++ tables ===
+AUDIT lean_N1_15_raweom.bin: checks=300, mismatches=0
+AUDIT lean_N0_15_raweom.bin: checks=173, mismatches=0
+AUDIT lean_N0_eom.bin: checks=245, mismatches=0
+=== [5] Exact-rational certificate verification + tamper tests: U0 = 6293/1000, L_min = 8 ===
+Cert SHA-256: b77303fdbc7134d020975d77c1a0e0ebe497cd5c4b960700247248fde5b1bb2d
+Bin  SHA-256: b37f0260c0981540915c496cd9fd4155249a709e09336a7c7aa61e9fd15c6c2e
+  [I  at U0=6293/1000] c0=-0.87521773 c1_eff=+0.99999998 rem=9.785e-05 wub_I=-1.19897007e-04 ok=True (eom=5344, tight=False)
+  [II tail]       c0'=-0.31279681 c1_eff'=+0.35702380 rem'=3.716e-06 wub_II=-3.97269430e-04 ok=True
+VERDICT: PROVED 
+  TAMPER [neg_scale           ]: REJECTED (invalid scale)
+  TAMPER [bool_scale          ]: REJECTED (invalid scale)
+  TAMPER [bad_L_min_mod4      ]: REJECTED (invalid L_min)
+  TAMPER [zero_U0             ]: REJECTED (U0 must be positive)
+  TAMPER [neg_U0              ]: REJECTED (U0 must be positive)
+  TAMPER [missing_R_N1        ]: REJECTED (missing keys: {'R_N1'})
+  TAMPER [unknown_block_RA    ]: REJECTED (R_A unknown block FAKE_Am)
+  TAMPER [float_in_RN         ]: REJECTED (R_N[A1_Nm] non-integer entry 0.5)
+  TAMPER [bool_in_RA          ]: REJECTED (R_A[A1_Am] non-integer entry False)
+  TAMPER [bad_width_RN1       ]: REJECTED (R_N1[A1_Nm] bad row width)
+  TAMPER [zero_RN             ]: REJECTED (Identity (I) failed: wub_I=+1.627762e+02 >= 0)
+  TAMPER [zero_RA             ]: REJECTED (Identity (I) requires c1_eff >= 0, got -5.919280e+00)
+  TAMPER [zero_RN1            ]: REJECTED (Identity (II) failed: wub_II=+1.172974e+01 > 0)
+  TAMPER [drop_U0_to_1        ]: REJECTED (Identity (I) requires c1_eff >= 0, got -3.313780e+00)
+  TAMPER [flip_max_RA_entry   ]: REJECTED (Identity (I) failed: wub_I=+1.133312e+02 >= 0)
+  TAMPER [unknown_block_Beom  ]: REJECTED (B_eom unknown block FAKE_Am)
+  TAMPER [beom_a_ge_b         ]: REJECTED (B_eom[RAW_Am] invalid pair (22, 0) for k=190)
+  TAMPER [beom_dup_pair       ]: REJECTED (B_eom[RAW_Am] duplicate pair (0, 22))
+  TAMPER [beom_float_val      ]: REJECTED (B_eom[RAW_Am] non-integer entry [0, 22, -10754338552672.5])
+  TAMPER [beom_bool_val       ]: REJECTED (B_eom[RAW_Am] non-integer entry [0, 22, True])
+  TAMPER [beom_flip_max       ]: REJECTED (Identity (I) failed: wub_I=+3.199878e+01 >= 0)
+  TAMPER [bad_tight_type      ]: REJECTED (tight_bounds must be bool)
+TAMPER_TESTS_REJECTED=22/22
+=== [6] Exact-rational certificate verification + tamper tests: U0 = 10, L_min = 8 (independent, no Lean seed) ===
+Cert SHA-256: 6f1793423b3a08ea35de1905c6d1546682f7df039a0b32375ab46f9ac35e4ae6
+Bin  SHA-256: 5cb7cfc97b3d5cf29717c4f4debfe7a8cfce680b6df9dfd0e9e727885d29ccd7
+  [I  at U0=10] c0=-0.90557775 c1_eff=+1.00000304 rem=7.131e-03 wub_I=-2.34444246e-02 ok=True (eom=4157, tight=False)
+  [II tail]       c0'=-0.10595330 c1_eff'=+0.10959226 rem'=1.324e-03 wub_II=-8.73594027e-03 ok=True
+VERDICT: PROVED 
+  TAMPER [neg_scale           ]: REJECTED (invalid scale)
+  TAMPER [bool_scale          ]: REJECTED (invalid scale)
+  TAMPER [bad_L_min_mod4      ]: REJECTED (invalid L_min)
+  TAMPER [zero_U0             ]: REJECTED (U0 must be positive)
+  TAMPER [neg_U0              ]: REJECTED (U0 must be positive)
+  TAMPER [missing_R_N1        ]: REJECTED (missing keys: {'R_N1'})
+  TAMPER [unknown_block_RA    ]: REJECTED (R_A unknown block FAKE_Am)
+  TAMPER [float_in_RN         ]: REJECTED (R_N[A1_Nm] non-integer entry 4873.5)
+  TAMPER [bool_in_RA          ]: REJECTED (R_A[A1_Am] non-integer entry False)
+  TAMPER [bad_width_RN1       ]: REJECTED (R_N1[A1_Nm] bad row width)
+  TAMPER [zero_RN             ]: REJECTED (Identity (I) failed: wub_I=+2.975947e+01 >= 0)
+  TAMPER [zero_RA             ]: REJECTED (Identity (I) failed: wub_I=+3.096878e+01 >= 0)
+  TAMPER [zero_RN1            ]: REJECTED (Identity (II) failed: wub_II=+1.810676e+00 > 0)
+  TAMPER [drop_U0_to_1        ]: REJECTED (Identity (I) failed: wub_I=+1.734629e+01 >= 0)
+  TAMPER [flip_max_RA_entry   ]: REJECTED (Identity (I) failed: wub_I=+4.135826e+00 >= 0)
+  TAMPER [unknown_block_Beom  ]: REJECTED (B_eom unknown block FAKE_Am)
+  TAMPER [beom_a_ge_b         ]: REJECTED (B_eom[A1_Am] invalid pair (3, 0) for k=29)
+  TAMPER [beom_dup_pair       ]: REJECTED (B_eom[A1_Am] duplicate pair (0, 3))
+  TAMPER [beom_float_val      ]: REJECTED (B_eom[A1_Am] non-integer entry [0, 3, -826723160.5])
+  TAMPER [beom_bool_val       ]: REJECTED (B_eom[A1_Am] non-integer entry [0, 3, True])
+  TAMPER [beom_flip_max       ]: REJECTED (Identity (I) failed: wub_I=+2.068892e-02 >= 0)
+  TAMPER [bad_tight_type      ]: REJECTED (tight_bounds must be bool)
+TAMPER_TESTS_REJECTED=22/22
+=== [7] Canonical SUMMARY_JSON ===
+SUMMARY_JSON {"audit_checks_total": 718, "audit_mismatches_total": 0, "cert_u10_eom_entries": 4157, "cert_u10_sha256": "6f1793423b3a08ea35de1905c6d1546682f7df039a0b32375ab46f9ac35e4ae6", "cert_u10_tamper_rejected": "22/22", "cert_u10_verdict": "PROVED", "cert_u10_wub_I": "-2.34444246e-02", "cert_u10_wub_II": "-8.73594027e-03", "cert_u6293_eom_entries": 5344, "cert_u6293_sha256": "b77303fdbc7134d020975d77c1a0e0ebe497cd5c4b960700247248fde5b1bb2d", "cert_u6293_tamper_rejected": "22/22", "cert_u6293_verdict": "PROVED", "cert_u6293_wub_I": "-1.19897007e-04", "cert_u6293_wub_II": "-3.97269430e-04", "claim_type": "partial_result", "d4_15_clA": 190, "d4_15_clN0": 2722, "d4_15_d_max": 6, "l_min": 8, "l_min_check": "True", "problem": "PC-004354", "subproblem": "H20", "u0_independent": "10", "u0_strong": "6293/1000", "v_min": 64}
