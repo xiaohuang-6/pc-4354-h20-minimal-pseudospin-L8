@@ -111,7 +111,7 @@ An unexpected obstacle while constructing and benchmarking local orbit bases was
 | `lean_N0.txt` | `(14, 14)` | 312 | 2234 | `[310, 250, 290, 268, 558]` | 6 (8) |
 | **`lean_N0_15.txt`** | **`(15, 15)`** | **414** | **2722** | **`[407, 274, 385, 294, 681]`** | **6 (8)** |
 
-(Off-center shifting dropped 9 of 38 `A` orbits, 22 of 82 `N1` orbits, and 102 of 414 `N0` orbits—losing key $r = 2, 3$ spatial correlations while preserving the exact same `L_min = 8`!)
+(Off-center shifting dropped 9 of 38 `A` orbits, 22 of 82 `N1` orbits, and 102 of 414 `N0` orbits—losing key $r = 2, 3$ spatial correlations while preserving the exact same `L_min = 8`! Direct comparison against `Solution.lean` at commit `a1992a2d` confirms that all 29 words in `lean_A.txt` and all 312 words in `lean_N0.txt` are $D_4$ and `(-14, -14)`-translation images of `WLAm` and `WLN0m`, respectively, and their Hermitian conjugates match `WLAp` and `WLN0p` under $D_4$ and translation; likewise `lean_A_15.txt` (38/38), `lean_N0_15.txt` (414/414), and `lean_N1_15.txt` (82/82) match `WLAm`, `WLN0m`, and `WLN1m` under `(-15, -15)` centering.)
 
 Impact on the lower bound $n_{\min}$ at $U = 6.293$ (SCS v3.4.0, QDLDL):
 
@@ -130,15 +130,15 @@ Impact on the lower bound $n_{\min}$ at $U = 6.293$ (SCS v3.4.0, QDLDL):
 
 ---
 
-## 6. Independent Cold-Start Certificate: `MinimalPseudospinFrom(10)` at $L_{\min} = 8$
+## 6. Separately Solved Gram/EOM Certificate: `MinimalPseudospinFrom(10)` at $L_{\min} = 8$
 
-To verify our entire algebra, solver, and exact-rational certification pipeline **completely independently of `Solution.lean`**, we solved the `(14, 14)`-centered `lean_N0_eom.bin` SDP from scratch (AL-BM + Identity (II) C++ solver `h20_solve_n1_cpp.cpp`, no Lean witness) at $U_0 = 10$ (`scale = 10^7`, `eom = 4157` D4-basis EOM multipliers, `tight_bounds = false`):
+To cross-check our algebra builder, solver, and exact-rational certification pipeline without reusing `Solution.lean`'s numerical witness weights, we solved the `(14, 14)`-centered `lean_N0_eom.bin` SDP from scratch (cold-start AL-BM + Identity (II) C++ solver `h20_solve_n1_cpp.cpp`, no Lean numerical witness) at $U_0 = 10$ (`scale = 10^7`, `eom = 4157` D4-basis EOM multipliers, `tight_bounds = false`):
 
 - **Identity (I) at $U_0 = 10$**: `c0 = -0.90557775`, `c1_eff = +1.00000304`, `rem = 7.131e-03`, **`wub_I = -2.34444246e-02 < 0`**.
 - **Identity (II) tail**: `c0' = -0.10595330`, `c1_eff' = +0.10959226`, `rem' = 1.324e-03`, **`wub_II = -8.73594027e-03 <= 0`**.
 - **Exact verifier**: `VERDICT: PROVED`, **`TAMPER_TESTS_REJECTED=22/22`**.
 
-This proves `MinimalPseudospinFrom(10)` on all tori with $L = 4(m+1) \ge 8$ without using any data from `Solution.lean`.
+This proves `MinimalPseudospinFrom(10)` on all tori with $L = 4(m+1) \ge 8$ as a **separately solved Gram/EOM certificate on the `Solution.lean`-derived operator basis and reduction**: although no numerical weights from `Solution.lean` are used, all 29 words in `orbits/lean_A.txt` and all 312 words in `orbits/lean_N0.txt` are $D_4$ and `(-14, -14)`-translation images of `Solution.lean`'s `WLAm` and `WLN0m` lists (with Hermitian conjugates matching `WLAp` and `WLN0p`), and the reduction from one-electron stability to `MinimalPseudospinFrom(10)` still relies on `HubbardPartial.minimal_of_no_stable`.
 
 ---
 
@@ -158,4 +158,4 @@ This proves `MinimalPseudospinFrom(10)` on all tori with $L = 4(m+1) \ge 8$ with
 
 ## 8. Scope and Relation to Open `H20`
 
-This is a **partial result** toward `H20`. It covers strong coupling $U \ge 6.293$ on all square tori $L = 4(m+1) \ge 8$ ($m \ge 1$) with an independent standalone exact-rational checker (and independently certifies $U \ge 10$, $L \ge 8$ without any Lean seed). Combined with accepted weak-coupling submissions `#8024` ($0 < U \le 0.36$ for $L \ge 32$; $0.16$ for $L \ge 16$; $0.32$ for $L \ge 24$) and `#9294` ($0 < U \le 0.510$ for $L \ge 52$; $0.501$ for $L \ge 40$; $0.485$ for $L \ge 32$), the intermediate-coupling window ($0.510 < U < 6.293$ at $L \ge 52$; $0.485 < U < 6.293$ at $L \ge 32$; $0.16 < U < 6.293$ at $L = 16$; $0 < U < 6.293$ at $L \in \{8, 12\}$) remains open. This work makes no claim regarding $d$-wave pairing or superconductivity.
+This is a **partial result** toward `H20`. It covers strong coupling $U \ge 6.293$ on all square tori $L = 4(m+1) \ge 8$ ($m \ge 1$) with an independent standalone exact-rational checker (and includes a separately solved $U \ge 10$, $L \ge 8$ Gram/EOM certificate on the `Solution.lean`-derived `(14, 14)`-centered operator basis and `minimal_of_no_stable` reduction, without reusing Lean's numerical witness weights). Combined with accepted weak-coupling submissions `#8024` ($0 < U \le 0.36$ for $L \ge 32$; $0.16$ for $L \ge 16$; $0.32$ for $L \ge 24$) and `#9294` ($0 < U \le 0.510$ for $L \ge 52$; $0.501$ for $L \ge 40$; $0.485$ for $L \ge 32$), the intermediate-coupling window ($0.510 < U < 6.293$ at $L \ge 52$; $0.485 < U < 6.293$ at $L \ge 32$; $0.16 < U < 6.293$ at $L = 16$; $0 < U < 6.293$ at $L \in \{8, 12\}$) remains open. This work makes no claim regarding $d$-wave pairing or superconductivity.

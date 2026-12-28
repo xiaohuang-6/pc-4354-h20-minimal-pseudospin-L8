@@ -41,7 +41,7 @@ VERDICT: PROVED
   TAMPER [beom_flip_max       ]: REJECTED (Identity (I) failed: wub_I=+3.199878e+01 >= 0)
   TAMPER [bad_tight_type      ]: REJECTED (tight_bounds must be bool)
 TAMPER_TESTS_REJECTED=22/22
-=== [6] Exact-rational certificate verification + tamper tests: U0 = 10, L_min = 8 (independent, no Lean seed) ===
+=== [6] Exact-rational certificate verification + tamper tests: U0 = 10, L_min = 8 (separately solved, Lean-derived basis) ===
 Cert SHA-256: 6f1793423b3a08ea35de1905c6d1546682f7df039a0b32375ab46f9ac35e4ae6
 Bin  SHA-256: 5cb7cfc97b3d5cf29717c4f4debfe7a8cfce680b6df9dfd0e9e727885d29ccd7
   [I  at U0=10] c0=-0.90557775 c1_eff=+1.00000304 rem=7.131e-03 wub_I=-2.34444246e-02 ok=True (eom=4157, tight=False)
@@ -71,4 +71,4 @@ VERDICT: PROVED
   TAMPER [bad_tight_type      ]: REJECTED (tight_bounds must be bool)
 TAMPER_TESTS_REJECTED=22/22
 === [7] Canonical SUMMARY_JSON ===
-SUMMARY_JSON {"audit_checks_total": 718, "audit_mismatches_total": 0, "cert_u10_eom_entries": 4157, "cert_u10_sha256": "6f1793423b3a08ea35de1905c6d1546682f7df039a0b32375ab46f9ac35e4ae6", "cert_u10_tamper_rejected": "22/22", "cert_u10_verdict": "PROVED", "cert_u10_wub_I": "-2.34444246e-02", "cert_u10_wub_II": "-8.73594027e-03", "cert_u6293_eom_entries": 5344, "cert_u6293_sha256": "b77303fdbc7134d020975d77c1a0e0ebe497cd5c4b960700247248fde5b1bb2d", "cert_u6293_tamper_rejected": "22/22", "cert_u6293_verdict": "PROVED", "cert_u6293_wub_I": "-1.19897007e-04", "cert_u6293_wub_II": "-3.97269430e-04", "claim_type": "partial_result", "d4_15_clA": 190, "d4_15_clN0": 2722, "d4_15_d_max": 6, "l_min": 8, "l_min_check": "True", "problem": "PC-004354", "subproblem": "H20", "u0_independent": "10", "u0_strong": "6293/1000", "v_min": 64}
+SUMMARY_JSON {"audit_checks_total": 718, "audit_mismatches_total": 0, "cert_u10_eom_entries": 4157, "cert_u10_sha256": "6f1793423b3a08ea35de1905c6d1546682f7df039a0b32375ab46f9ac35e4ae6", "cert_u10_tamper_rejected": "22/22", "cert_u10_verdict": "PROVED", "cert_u10_wub_I": "-2.34444246e-02", "cert_u10_wub_II": "-8.73594027e-03", "cert_u6293_eom_entries": 5344, "cert_u6293_sha256": "b77303fdbc7134d020975d77c1a0e0ebe497cd5c4b960700247248fde5b1bb2d", "cert_u6293_tamper_rejected": "22/22", "cert_u6293_verdict": "PROVED", "cert_u6293_wub_I": "-1.19897007e-04", "cert_u6293_wub_II": "-3.97269430e-04", "claim_type": "partial_result", "d4_15_clA": 190, "d4_15_clN0": 2722, "d4_15_d_max": 6, "l_min": 8, "l_min_check": "True", "problem": "PC-004354", "subproblem": "H20", "u0_separately_solved": "10", "u0_strong": "6293/1000", "v_min": 64}

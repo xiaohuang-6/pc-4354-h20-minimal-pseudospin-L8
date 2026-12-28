@@ -54,7 +54,7 @@ echo "=== [5] Exact-rational certificate verification + tamper tests: U0 = 6293/
 VFY_6293="$("$PYTHON" verify_h20_bin.py "$TMPD/lean_N0_15_raweom.bin" certs/l15_lean_U6293_from.json.gz --tamper)"
 echo "$VFY_6293"
 
-echo "=== [6] Exact-rational certificate verification + tamper tests: U0 = 10, L_min = 8 (independent, no Lean seed) ==="
+echo "=== [6] Exact-rational certificate verification + tamper tests: U0 = 10, L_min = 8 (separately solved, Lean-derived basis) ==="
 VFY_10="$("$PYTHON" verify_h20_bin.py "$TMPD/lean_N0_eom.bin" certs/leanN0_U10_from.json.gz --tamper)"
 echo "$VFY_10"
 
@@ -95,7 +95,7 @@ summary = {
     "l_min_check": rx(r'LMIN_CHECK: (True|False)', lmin),
     "problem": "PC-004354",
     "subproblem": "H20",
-    "u0_independent": "10",
+    "u0_separately_solved": "10",
     "u0_strong": "6293/1000",
     "v_min": rx_int(r"'L_min': (\d+)", lmin) ** 2,
 }

@@ -1,9 +1,9 @@
 {
   "files": [
     {
-      "bytes": 7479,
+      "bytes": 8570,
       "path": "README.md",
-      "sha256": "90a8c0b9cbcbe12c943b376c8733f8633ac208a3d12ef7f9b5a7db1ca4e8cdb7"
+      "sha256": "2dee73651ed78b3f9cf4a61839b03e7e9825744a9854da91330683f2966b4580"
     },
     {
       "bytes": 9950,
@@ -11,9 +11,9 @@
       "sha256": "10618e16572dd8208accba907075b0ab2f1f5545868c37abd37710faf5cd456e"
     },
     {
-      "bytes": 6808,
+      "bytes": 6826,
       "path": "check_output.txt",
-      "sha256": "cb7ccedd9b02fec1c35dcccf5a30ce337e1938cc2990e1f4095b745534c2b220"
+      "sha256": "a1f0a7112d8c5efb2efc557ab7158f3c7fff5f05492350c6d5eee537adc18957"
     },
     {
       "bytes": 38890,
@@ -51,19 +51,19 @@
       "sha256": "670f704757e86ff29507ed0820baf403cb30f39157408629d3cb59d54da78781"
     },
     {
-      "bytes": 4569,
+      "bytes": 5684,
       "path": "log.md",
-      "sha256": "bdddc9388856f6f05ce8fed97ee2acb61bd5f93cdc998dc4da8928d568e9942d"
+      "sha256": "1e72318b6925a19d428d593ec631b821100ee2cdfd6a383cd35337fb04ee48a1"
     },
     {
-      "bytes": 18350,
+      "bytes": 19499,
       "path": "proof.md",
-      "sha256": "680a4c4f5c19890f3801a9522b37cfb0a620f963083ccc78c35ecd92f7418302"
+      "sha256": "d416fd70c619f2281222fc7d39a33251f399a6c7b0d9257cecc187644de1b331"
     },
     {
-      "bytes": 4708,
+      "bytes": 4726,
       "path": "verify.sh",
-      "sha256": "10982f8a63c77d82ff87a7b31bd16177dfa5a653eae65d840251745cdc12186b"
+      "sha256": "863d13d6edcc5748b6eb3465abfb8529608d4f264e2e7ca047970ff4a99bb36d"
     },
     {
       "bytes": 14474,
@@ -111,9 +111,9 @@
       "sha256": "a0747df3cbafb0e15a5da61ee440837a8d2fdaf7096a42e747cd95a14d06c538"
     },
     {
-      "bytes": 2505,
+      "bytes": 3244,
       "path": "trace/events.jsonl",
-      "sha256": "e921a3195677fb02aabe2218110e6f2208b7dd65a022f53e48db0f0ed287fff1"
+      "sha256": "7ae5ae1af07d17492671d129294e876b0320d708752492292e64d759913bb9bb"
     }
   ],
   "problem": "PC-004354",
